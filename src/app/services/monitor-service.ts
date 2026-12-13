@@ -18,4 +18,8 @@ export class MonitorService {
   anadirMonitor(monitor: MonitorModel): Observable<MonitorModel> {
     return this.http.post<MonitorModel>(MonitorService.urlMonitores, monitor);
   }
+
+  editarMonitor(id: number, monitor: MonitorModel): Observable<MonitorModel> {
+    return this.http.put<MonitorModel>(`${MonitorService.urlMonitores}/${id}`, monitor);
+  }
 }
