@@ -1,0 +1,8 @@
+<input
+  #texto
+  type="search"
+  class="form-control"
+  placeholder="Buscar por nombre"
+  aria-label="Buscar por nombre"
+  (input)="buscar.emit(texto.value)"
+/>
