@@ -22,4 +22,8 @@ export class MonitorService {
   editarMonitor(id: number, monitor: MonitorModel): Observable<MonitorModel> {
     return this.http.put<MonitorModel>(`${MonitorService.urlMonitores}/${id}`, monitor);
   }
+
+  borrarMonitor(id: number): Observable<void> {
+    return this.http.delete<void>(`${MonitorService.urlMonitores}/${id}`);
+  }
 }
