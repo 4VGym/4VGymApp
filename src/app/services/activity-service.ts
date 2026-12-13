@@ -1,5 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { ActivityModel } from '../models/Activity';
 
 @Injectable({
   providedIn: 'root',
@@ -8,4 +10,12 @@ export class ActivityService {
   static readonly urlActividades = 'http://localhost:3000/activities';
 
   constructor(private http: HttpClient) {}
+
+  listarActividades(fecha?: string): Observable<ActivityModel[]> {
+    const params: Record<string, string> = {};
+    if (fecha) {
+      params['date'] = fecha.split('-').reverse().join('-');
+    }
+    return this.http.get<ActivityModel[]>(ActivityService.urlActividades, { params });
+  }
 }
