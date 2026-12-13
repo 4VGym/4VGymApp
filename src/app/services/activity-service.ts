@@ -2,6 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { ActivityModel } from '../models/Activity';
+import { ActivityNewModel } from '../models/ActivityNew';
 
 @Injectable({
   providedIn: 'root',
@@ -17,5 +18,9 @@ export class ActivityService {
       params['date'] = fecha.split('-').reverse().join('-');
     }
     return this.http.get<ActivityModel[]>(ActivityService.urlActividades, { params });
+  }
+
+  anadirActividad(actividad: ActivityNewModel): Observable<ActivityModel> {
+    return this.http.post<ActivityModel>(ActivityService.urlActividades, actividad);
   }
 }
