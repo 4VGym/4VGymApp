@@ -14,4 +14,8 @@ export class MonitorService {
   listarMonitores(): Observable<MonitorModel[]> {
     return this.http.get<MonitorModel[]>(MonitorService.urlMonitores);
   }
+
+  anadirMonitor(monitor: MonitorModel): Observable<MonitorModel> {
+    return this.http.post<MonitorModel>(MonitorService.urlMonitores, monitor);
+  }
 }
