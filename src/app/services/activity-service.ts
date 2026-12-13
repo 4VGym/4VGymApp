@@ -27,4 +27,8 @@ export class ActivityService {
   editarActividad(id: number, actividad: ActivityNewModel): Observable<ActivityModel> {
     return this.http.put<ActivityModel>(`${ActivityService.urlActividades}/${id}`, actividad);
   }
+
+  borrarActividad(id: number): Observable<void> {
+    return this.http.delete<void>(`${ActivityService.urlActividades}/${id}`);
+  }
 }
