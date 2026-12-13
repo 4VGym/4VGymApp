@@ -88,5 +88,275 @@
     ],
     "date_start": "2026-11-28T17:30:00",
     "date_end": "2026-11-28T19:00:00"
+  },
+  {
+    "id": 5,
+    "activity_type": {
+      "id": 2,
+      "name": "Spinning",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 6,
+        "name": "Miguel Goyena",
+        "email": "miguel.goyena@4vgym.com",
+        "phone": "654123123",
+        "photo": ""
+      }
+    ],
+    "date_start": "2026-12-13T10:00:00",
+    "date_end": "2026-12-13T11:30:00"
+  },
+  {
+    "id": 6,
+    "activity_type": {
+      "id": 1,
+      "name": "BodyPump",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 6,
+        "name": "Miguel Goyena",
+        "email": "miguel.goyena@4vgym.com",
+        "phone": "654123123",
+        "photo": ""
+      },
+      {
+        "id": 5,
+        "name": "Lucía Rodríguez",
+        "email": "lucia.rodriguez@4vgym.com",
+        "phone": "654999000",
+        "photo": ""
+      }
+    ],
+    "date_start": "2026-12-13T17:30:00",
+    "date_end": "2026-12-13T19:00:00"
+  },
+  {
+    "id": 7,
+    "activity_type": {
+      "id": 3,
+      "name": "Pilates",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 4,
+        "name": "Mikel Arana",
+        "email": "mikel.arana@4vgym.com",
+        "phone": "654777888",
+        "photo": "https://i.pravatar.cc/300?img=15"
+      }
+    ],
+    "date_start": "2026-12-14T10:00:00",
+    "date_end": "2026-12-14T11:30:00"
+  },
+  {
+    "id": 8,
+    "activity_type": {
+      "id": 4,
+      "name": "Zumba",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 1,
+        "name": "Laura Martínez",
+        "email": "laura.martinez@4vgym.com",
+        "phone": "654111222",
+        "photo": "https://i.pravatar.cc/300?img=47"
+      },
+      {
+        "id": 3,
+        "name": "Ane Etxeberria",
+        "email": "ane.etxeberria@4vgym.com",
+        "phone": "654555666",
+        "photo": "https://i.pravatar.cc/300?img=32"
+      }
+    ],
+    "date_start": "2026-12-14T13:30:00",
+    "date_end": "2026-12-14T15:00:00"
+  },
+  {
+    "id": 9,
+    "activity_type": {
+      "id": 2,
+      "name": "Spinning",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 2,
+        "name": "Javier Ruiz",
+        "email": "javier.ruiz@4vgym.com",
+        "phone": "654333444",
+        "photo": "https://i.pravatar.cc/300?img=12"
+      }
+    ],
+    "date_start": "2026-12-15T13:30:00",
+    "date_end": "2026-12-15T15:00:00"
+  },
+  {
+    "id": 10,
+    "activity_type": {
+      "id": 1,
+      "name": "BodyPump",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 5,
+        "name": "Lucía Rodríguez",
+        "email": "lucia.rodriguez@4vgym.com",
+        "phone": "654999000",
+        "photo": ""
+      },
+      {
+        "id": 2,
+        "name": "Javier Ruiz",
+        "email": "javier.ruiz@4vgym.com",
+        "phone": "654333444",
+        "photo": "https://i.pravatar.cc/300?img=12"
+      }
+    ],
+    "date_start": "2026-12-15T17:30:00",
+    "date_end": "2026-12-15T19:00:00"
+  },
+  {
+    "id": 11,
+    "activity_type": {
+      "id": 4,
+      "name": "Zumba",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 3,
+        "name": "Ane Etxeberria",
+        "email": "ane.etxeberria@4vgym.com",
+        "phone": "654555666",
+        "photo": "https://i.pravatar.cc/300?img=32"
+      },
+      {
+        "id": 6,
+        "name": "Miguel Goyena",
+        "email": "miguel.goyena@4vgym.com",
+        "phone": "654123123",
+        "photo": ""
+      }
+    ],
+    "date_start": "2026-12-16T10:00:00",
+    "date_end": "2026-12-16T11:30:00"
+  },
+  {
+    "id": 12,
+    "activity_type": {
+      "id": 3,
+      "name": "Pilates",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 1,
+        "name": "Laura Martínez",
+        "email": "laura.martinez@4vgym.com",
+        "phone": "654111222",
+        "photo": "https://i.pravatar.cc/300?img=47"
+      }
+    ],
+    "date_start": "2026-12-16T17:30:00",
+    "date_end": "2026-12-16T19:00:00"
+  },
+  {
+    "id": 13,
+    "activity_type": {
+      "id": 1,
+      "name": "BodyPump",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 2,
+        "name": "Javier Ruiz",
+        "email": "javier.ruiz@4vgym.com",
+        "phone": "654333444",
+        "photo": "https://i.pravatar.cc/300?img=12"
+      },
+      {
+        "id": 4,
+        "name": "Mikel Arana",
+        "email": "mikel.arana@4vgym.com",
+        "phone": "654777888",
+        "photo": "https://i.pravatar.cc/300?img=15"
+      }
+    ],
+    "date_start": "2026-12-17T10:00:00",
+    "date_end": "2026-12-17T11:30:00"
+  },
+  {
+    "id": 14,
+    "activity_type": {
+      "id": 3,
+      "name": "Pilates",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 5,
+        "name": "Lucía Rodríguez",
+        "email": "lucia.rodriguez@4vgym.com",
+        "phone": "654999000",
+        "photo": ""
+      }
+    ],
+    "date_start": "2026-12-17T13:30:00",
+    "date_end": "2026-12-17T15:00:00"
+  },
+  {
+    "id": 15,
+    "activity_type": {
+      "id": 2,
+      "name": "Spinning",
+      "number-monitors": 1
+    },
+    "monitors": [
+      {
+        "id": 4,
+        "name": "Mikel Arana",
+        "email": "mikel.arana@4vgym.com",
+        "phone": "654777888",
+        "photo": "https://i.pravatar.cc/300?img=15"
+      }
+    ],
+    "date_start": "2026-12-18T17:30:00",
+    "date_end": "2026-12-18T19:00:00"
+  },
+  {
+    "id": 16,
+    "activity_type": {
+      "id": 4,
+      "name": "Zumba",
+      "number-monitors": 2
+    },
+    "monitors": [
+      {
+        "id": 5,
+        "name": "Lucía Rodríguez",
+        "email": "lucia.rodriguez@4vgym.com",
+        "phone": "654999000",
+        "photo": ""
+      },
+      {
+        "id": 1,
+        "name": "Laura Martínez",
+        "email": "laura.martinez@4vgym.com",
+        "phone": "654111222",
+        "photo": "https://i.pravatar.cc/300?img=47"
+      }
+    ],
+    "date_start": "2026-12-19T10:00:00",
+    "date_end": "2026-12-19T11:30:00"
   }
 ]

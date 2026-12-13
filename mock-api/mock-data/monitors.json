@@ -26,5 +26,19 @@
     "email": "mikel.arana@4vgym.com",
     "phone": "654777888",
     "photo": "https://i.pravatar.cc/300?img=15"
+  },
+  {
+    "id": 5,
+    "name": "Lucía Rodríguez",
+    "email": "lucia.rodriguez@4vgym.com",
+    "phone": "654999000",
+    "photo": ""
+  },
+  {
+    "id": 6,
+    "name": "Miguel Goyena",
+    "email": "miguel.goyena@4vgym.com",
+    "phone": "654123123",
+    "photo": ""
   }
 ]
