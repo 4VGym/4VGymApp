@@ -1,0 +1,27 @@
+<app-modal [titulo]="monitor() ? 'Editar monitor' : 'Nuevo monitor'">
+  <form [formGroup]="formulario" (ngSubmit)="enviar()" novalidate>
+    <div class="text-center display-1">&#128100;</div>
+    <div class="col-9 mx-auto mb-3">
+      <label class="visually-hidden" for="nombre">Nombre</label>
+      <input id="nombre" placeholder="Nombre" class="form-control" formControlName="name" [class.is-invalid]="incorrecto('name')" />
+      <div class="invalid-feedback">El nombre es obligatorio</div>
+    </div>
+    <div class="col-9 mx-auto mb-3">
+      <label class="visually-hidden" for="email">E-mail</label>
+      <input id="email" placeholder="Email" type="email" class="form-control" formControlName="email" [class.is-invalid]="incorrecto('email')" />
+      <div class="invalid-feedback">Escribe un e-mail válido</div>
+    </div>
+    <div class="col-9 mx-auto mb-3">
+      <label class="visually-hidden" for="telefono">Teléfono</label>
+      <input id="telefono" placeholder="Teléfono" type="tel" class="form-control" formControlName="phone" [class.is-invalid]="incorrecto('phone')" />
+      <div class="invalid-feedback">El teléfono tiene 9 cifras</div>
+    </div>
+    @if (error()) {
+      <div class="alert alert-danger">{{ error() }}</div>
+    }
+    <div class="d-flex justify-content-center gap-3">
+      <button type="submit" class="btn btn-primary">Aceptar</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelar.emit()">Cancelar</button>
+    </div>
+  </form>
+</app-modal>
