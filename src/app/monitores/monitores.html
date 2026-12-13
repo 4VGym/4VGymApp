@@ -1,0 +1,22 @@
+<div class="container py-3">
+  <div class="row justify-content-center">
+    <div class="col-8">
+      <app-buscador (buscar)="texto.set($event)" />
+    </div>
+  </div>
+  <div class="d-flex justify-content-end pe-lg-5">
+    <button type="button" class="btn btn-link text-decoration-none fs-1" aria-label="Nuevo monitor" (click)="abrirFormulario()">+</button>
+  </div>
+  @if (error() && !formularioAbierto()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+  <app-lista-monitores [monitores]="filtrados()" (editar)="abrirFormulario($event)" (borrar)="borrar($event)" />
+</div>
+@if (formularioAbierto()) {
+  <app-formulario-monitor
+    [monitor]="seleccionado()"
+    [error]="error()"
+    (guardar)="guardar($event)"
+    (cancelar)="cerrarFormulario()"
+  />
+}
