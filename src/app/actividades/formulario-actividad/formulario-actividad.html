@@ -1,0 +1,27 @@
+<app-modal [titulo]="actividad() ? 'Editar actividad' : 'Nueva actividad'">
+  <div class="col-9 mx-auto mb-3">
+    <select #selectorTipo class="form-select" aria-label="Tipo de actividad" (change)="elegirTipo(+selectorTipo.value)">
+      <option value="0" disabled [selected]="!tipo()">Tipo Actividad</option>
+      @for (actual of tipos(); track actual.id) {
+        <option [value]="actual.id" [selected]="actual.id === tipo()">{{ actual.name }}</option>
+      }
+    </select>
+  </div>
+  @for (elegido of elegidos(); track $index; let i = $index) {
+    <div class="col-9 mx-auto mb-3">
+      <select #selector class="form-select" [attr.aria-label]="'Monitor ' + (i + 1)" (change)="elegirMonitor(i, +selector.value)">
+        <option value="0" disabled [selected]="!elegido">Monitor {{ i + 1 }}</option>
+        @for (monitor of monitores(); track monitor.id) {
+          <option [value]="monitor.id" [selected]="monitor.id === elegido">{{ monitor.name }}</option>
+        }
+      </select>
+    </div>
+  }
+  @if (aviso() || error()) {
+    <div class="alert alert-danger">{{ aviso() || error() }}</div>
+  }
+  <div class="d-flex justify-content-center gap-3">
+    <button type="button" class="btn btn-primary" (click)="enviar()">Aceptar</button>
+    <button type="button" class="btn btn-secondary" (click)="cancelar.emit()">Cancelar</button>
+  </div>
+</app-modal>
