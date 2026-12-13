@@ -1,65 +1,85 @@
-# 4VGymApp
+# 4V GYM
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web que gestiona los monitores y las actividades de un gimnasio. Está pensada para usarse en tablet y portátil.
 
-## Development server
+- **Actividades:** muestra cada día con sus tres bloques fijos (10:00 - 11:30, 13:30 - 15:00 y 17:30 - 19:00). Permite añadir, editar y borrar actividades.
+- **Monitores:** muestra los monitores en un carrusel, con buscador por nombre. Permite crear, editar y borrar monitores.
 
-To start a local development server, run:
+Cada tipo de actividad exige un número de monitores distintos (BodyPump 2, Spinning 1) y no se puede borrar un monitor que tenga actividades asignadas.
 
-```bash
-ng serve
-```
+## Entorno de desarrollo
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+| Herramienta | Versión |
+|---|---|
+| Visual Studio Code | con la extensión Angular Language Service (`angular.ng-template`) |
+| Node.js | 24.21.0 |
+| npm | 11.19.0 |
 
-## Code scaffolding
+## Dependencias
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Paquete | Versión | Para qué |
+|---|---|---|
+| Angular (`core`, `common`, `forms`, `router`...) | 22.3 | Framework de la aplicación |
+| Angular CLI | 22.3 | Arrancar, compilar y generar código |
+| TypeScript | 6.0 | Lenguaje |
+| Bootstrap | 5.3 | Estilos |
+| RxJS | 7.8 | Peticiones a la API |
+| Express | 5.3 | Servidor de la API de prueba |
+| cors | 2.8 | Permitir las peticiones desde la aplicación |
+| Prettier | 3.8 | Formato del código |
 
-```bash
-ng generate component component-name
-```
+## Instrucciones para continuar el desarrollo
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### Arrancar el proyecto
 
 ```bash
-ng test
+git clone https://github.com/4VGym/4VGymApp.git
+cd 4VGymApp
+npm install
 ```
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Después, en dos terminales:
 
 ```bash
-ng e2e
+npm run mock    # API de prueba en http://localhost:3000
+npm start       # aplicación en http://localhost:4200
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Para compilar la versión final: `npm run build`.
 
-## Additional Resources
+### API de prueba
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Está en `mock-api/`. Los datos de ejemplo están en `mock-api/mock-data/` y van del 13 al 19 de diciembre de 2026. La API responde a las altas, cambios y borrados, pero no los guarda: al recargar vuelven los datos originales.
 
-## Diagrama de componentes
+| Ruta | Métodos |
+|---|---|
+| `/activity-types` | GET |
+| `/monitors` | GET, POST |
+| `/monitors/{id}` | PUT, DELETE |
+| `/activities` | GET (con `?date=dd-MM-yyyy`), POST |
+| `/activities/{id}` | PUT, DELETE |
 
-![Componentes en cada pantalla](docs/diagrama-componentes.png)
+Para usar otra API, cambia la URL al principio de cada servicio, en `src/app/services/`.
+
+### Estructura
+
+```
+src/app/
+├── models/        clases de los datos de la API
+├── services/      peticiones HTTP
+├── header/
+├── footer/nav/    menú inferior
+├── actividades/   página, horario, tarjeta, formulario y calendario
+├── monitores/     página, buscador, carrusel, tarjeta y formulario
+└── modal/         ventana que usan los dos formularios
+```
+
+## Diagrama de componentes Angular
+
+![Diagrama de componentes](docs/diagrama-componentes.png)
+
+[Ver el diagrama de componentes](docs/diagrama-componentes.png)
 
 ![Inputs y outputs entre componentes](docs/diagrama-inputs-outputs.png)
+
+[Ver el diagrama de inputs y outputs](docs/diagrama-inputs-outputs.png)
