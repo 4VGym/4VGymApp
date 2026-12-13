@@ -1,0 +1,13 @@
+<div class="d-flex align-items-center gap-3 px-lg-4">
+  <button type="button" class="btn btn-link text-decoration-none fs-1" aria-label="Anterior" [disabled]="inicio() === 0" (click)="mover(-1)">&laquo;</button>
+  <div class="row row-cols-3 g-3 flex-grow-1">
+    @for (monitor of visibles(); track monitor.id) {
+      <div class="col">
+        <app-tarjeta-monitor [monitor]="monitor" (editar)="editar.emit($event)" (borrar)="borrar.emit($event)" />
+      </div>
+    } @empty {
+      <p class="col-12 text-center">No hay monitores</p>
+    }
+  </div>
+  <button type="button" class="btn btn-link text-decoration-none fs-1" aria-label="Siguiente" [disabled]="inicio() + 3 >= monitores().length" (click)="mover(1)">&raquo;</button>
+</div>
