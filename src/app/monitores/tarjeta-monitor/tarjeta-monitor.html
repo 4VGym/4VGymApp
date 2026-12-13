@@ -1,0 +1,12 @@
+<div class="card h-100 text-center">
+  <div class="card-body p-2">
+    <div class="d-flex justify-content-between">
+      <button type="button" class="btn btn-link text-decoration-none p-0" aria-label="Borrar monitor" (click)="borrar.emit(monitor())">&#128465;</button>
+      <button type="button" class="btn btn-link text-decoration-none p-0" aria-label="Editar monitor" (click)="editar.emit(monitor())">&#9998;</button>
+    </div>
+    <div class="display-4">&#128100;</div>
+    <h2 class="card-title fs-6">{{ monitor().name }}</h2>
+    <p class="card-text small mb-0 text-break">{{ monitor().email }}</p>
+    <p class="card-text small">{{ monitor().phone }}</p>
+  </div>
+</div>
