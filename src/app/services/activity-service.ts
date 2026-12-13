@@ -23,4 +23,8 @@ export class ActivityService {
   anadirActividad(actividad: ActivityNewModel): Observable<ActivityModel> {
     return this.http.post<ActivityModel>(ActivityService.urlActividades, actividad);
   }
+
+  editarActividad(id: number, actividad: ActivityNewModel): Observable<ActivityModel> {
+    return this.http.put<ActivityModel>(`${ActivityService.urlActividades}/${id}`, actividad);
+  }
 }
