@@ -1,0 +1,73 @@
+<div class="container-fluid py-3">
+  @if (error() && !bloque()) {
+    <div class="alert alert-danger">{{ error() }}</div>
+  }
+  <div class="row g-3 align-items-start">
+    <div class="col-3">
+      <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center p-1">
+          <button type="button" class="btn btn-sm border" aria-label="Mes anterior" (click)="cambiarMes(-1)">&larr;</button>
+          <strong class="small">{{ mes() + '-01' | date: 'MMMM y' : '' : 'es' | titlecase }}</strong>
+          <button type="button" class="btn btn-sm border" aria-label="Mes siguiente" (click)="cambiarMes(1)">&rarr;</button>
+        </div>
+        <div class="card-body p-1">
+          <table class="table table-sm table-borderless text-center small mb-0">
+            <thead>
+              <tr>
+                @for (dia of diasSemana; track dia) {
+                  <th scope="col" class="p-0">{{ dia }}</th>
+                }
+              </tr>
+            </thead>
+            <tbody>
+              @for (semana of semanas(); track $index) {
+                <tr>
+                  @for (dia of semana; track dia) {
+                    <td class="p-0">
+                      <button
+                        type="button"
+                        class="btn btn-sm w-100 px-0"
+                        [class.btn-primary]="dia === elegido()"
+                        [class.text-body-tertiary]="dia.slice(0, 7) !== mes()"
+                        [attr.aria-pressed]="dia === elegido()"
+                        (click)="elegido.set(dia)"
+                      >
+                        {{ +dia.slice(8) }}
+                      </button>
+                    </td>
+                  }
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex justify-content-between p-2">
+          <button type="button" class="btn btn-sm border" (click)="cancelarFecha()">Cancelar</button>
+          <button type="button" class="btn btn-sm btn-primary" (click)="cambiarFecha(elegido())">Aplicar</button>
+        </div>
+      </div>
+    </div>
+    <div class="col-7">
+      <app-horario
+        [fecha]="fecha()"
+        [actividades]="actividades()"
+        (cambiarFecha)="cambiarFecha($event)"
+        (anadir)="abrirNueva($event)"
+        (editar)="abrirEdicion($event)"
+        (borrar)="borrar($event)"
+      />
+    </div>
+  </div>
+</div>
+@if (bloque(); as bloque) {
+  <app-formulario-actividad
+    [tipos]="tipos()"
+    [monitores]="monitores()"
+    [fecha]="fecha()"
+    [bloque]="bloque"
+    [actividad]="seleccionada()"
+    [error]="error()"
+    (guardar)="guardar($event)"
+    (cancelar)="cerrarFormulario()"
+  />
+}
