@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Laura Martínez",
+    "email": "laura.martinez@4vgym.com",
+    "phone": "654111222",
+    "photo": "https://i.pravatar.cc/300?img=47"
+  },
+  {
+    "id": 2,
+    "name": "Javier Ruiz",
+    "email": "javier.ruiz@4vgym.com",
+    "phone": "654333444",
+    "photo": "https://i.pravatar.cc/300?img=12"
+  },
+  {
+    "id": 3,
+    "name": "Ane Etxeberria",
+    "email": "ane.etxeberria@4vgym.com",
+    "phone": "654555666",
+    "photo": "https://i.pravatar.cc/300?img=32"
+  },
+  {
+    "id": 4,
+    "name": "Mikel Arana",
+    "email": "mikel.arana@4vgym.com",
+    "phone": "654777888",
+    "photo": "https://i.pravatar.cc/300?img=15"
+  }
+]
