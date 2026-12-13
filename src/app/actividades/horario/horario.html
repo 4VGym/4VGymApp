@@ -1,0 +1,16 @@
+<div class="d-flex justify-content-center align-items-center gap-4 mb-2">
+  <button type="button" class="btn btn-link text-decoration-none fs-1 py-0" aria-label="Día anterior" (click)="mover(-1)">&laquo;</button>
+  <h2 class="fs-2 fw-normal m-0">{{ fecha() | date: 'd MMMM y' : '' : 'es' | titlecase }}</h2>
+  <button type="button" class="btn btn-link text-decoration-none fs-1 py-0" aria-label="Día siguiente" (click)="mover(1)">&raquo;</button>
+</div>
+<div class="col-10 mx-auto">
+  @for (bloque of bloques; track bloque.inicio) {
+    <app-tarjeta-actividad
+      [bloque]="bloque"
+      [actividad]="actividadDe(bloque)"
+      (anadir)="anadir.emit($event)"
+      (editar)="editar.emit($event)"
+      (borrar)="borrar.emit($event)"
+    />
+  }
+</div>
